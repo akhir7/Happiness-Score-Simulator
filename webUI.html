@@ -1,0 +1,345 @@
+<!-- FILE PURPOSE: Organise the layout to  output the UI of the HappiView, fetching required outputs from app.py -->
+
+<!-- Set the font for the website, consistency will keep it minimal as per objective -->
+
+<body
+  style="font-family:'Calibri', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif ;">
+
+  <!-- Name the page (website is only 1 page) HappiView and centre the title in the header section -->
+  <div class="page">
+    <header>
+      <font size="4">
+        <center>
+          <h1>HappiView</h1>
+        </center>
+      </font>
+    </header>
+
+    <!-- As per objective [NUMBER OF OBJECTIVE], add a disclaimer that happiness scores are subjective after the title for clear visibility -->
+    <font size="4">
+      <center>
+        <p>Responses to the survey that this machine-learning simulator was trained on connotes that happiness is a
+          subjective measure of economic welfare.</p>
+      </center>
+    </font>
+
+    <!-- As per objective [NUMBER OF OBJECTIVE], add a note that factors' definitions can be viewed as a pop-up next to them (the slider titles) -->
+    <font size="4">
+      <right>
+        <p>Tip: Hover over the factors to see their definitions!</p>
+      </right>
+    </font>
+
+    <!-- Create a Factors sub-heading for the sliders, generate button and similar country UI elements to be placed under -->
+    <header>
+      <font size="3">
+        <h2>Factors</h2>
+      </font>
+    </header>
+
+    <!-- When the generate happiness score button is clicked, send the backend's outputs through the -->
+    <!-- /submit route -->
+    <form action="/submit" method="POST">
+      <font size="5">
+
+        <!-- Create a slider for the GDP per capita factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up in this section as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the GDP slider with its full column name as in WHR's database -->
+            <label for="GDP">GDP per capita: </label>
+
+            <!-- Add the pop-up definition as outlined by the World Happiness Report's website (credited in Bibliography) -->
+            <span class="tooltiptext">The total value of all finished goods and services produced by a country in a
+              year, divided by the total population.</span>
+          </span>
+
+          <!-- Output the current value on the slider as a dynamic value (i.e. show the current value as the slider is being moved) -->
+          <!-- Change this output's colour to make it more clear and distinct on the page -->
+          <i><output id="value" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider with its minimum and maximum values (found by WHR.py's max_scores array) -->
+          <!-- value = '{{ gdp_webInput }}' sets the initial value of the slider -->
+          <!-- name = "gdp_webInput" is used by Flask to read its value for processing (generating the user-generated happiness score) in app.py -->
+          <!-- parseFloat(this.value).toFixed(3) formats the GDP input to 3 decimal places after converting the string to a number -->
+          0 <input name="gdp_webInput" id="TEST_Input" type="range" min="0" max="{{ gdp_max }}" step="any"
+            value='{{ gdp_webInput }}'
+            oninput="document.getElementById('value').value = parseFloat(this.value).toFixed(3)"> {{ gdp_max }}
+
+          <br><br>
+        </div>
+
+
+        <!-- Create a slider for the Social Support factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up for the definition as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the Social Support slider -->
+            <label for="SocSupp">Social Support: </label>
+
+            <!-- Add the pop-up definition -->
+            <span class="tooltiptext">Whether relatives or friends can be depended on for help.</span>
+          </span>
+
+          <!-- Output the value of the slider as it moves -->
+          <i><output id="SS" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider -->
+          0 <input name="ss_webInput" id="SS_Input" type="range" min="0" max="{{ socsupp_max }}" step="any"
+            value='{{ ss_webInput }}' oninput="document.getElementById('SS').value = parseFloat(this.value).toFixed(3)">
+          {{ socsupp_max }}
+
+          <br><br>
+        </div>
+
+
+        <!-- Create a slider for the Healthy Life Expectancy factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up for the definition as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the Healthy Life Expectancy slider -->
+            <label for="HealthyLifeExpec">Healthy Life Expectancy: </label>
+
+            <!-- Add the pop-up definition -->
+            <span class="tooltiptext">Expected life span.</span>
+          </span>
+
+          <!-- Output the value of the slider as it moves -->
+          <i><output id="LifeExpec" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider -->
+          0 <input name="health_webInput" id="Life_Input" type="range" min="0" max="{{ healthylifeexpec_max }}"
+            step="any" value='{{ health_webInput }}'
+            oninput="document.getElementById('LifeExpec').value = parseFloat(this.value).toFixed(3)"> {{
+          healthylifeexpec_max }}
+
+          <br><br>
+        </div>
+
+
+        <!-- Create a slider for the Freedom to make life choices factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up for the definition as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the Freedom to make life choices slider -->
+            <label for="Freedom">Freedom to make life choices: </label>
+
+            <!-- Add the pop-up definition -->
+            <span class="tooltiptext">Whether or not the population is satisfied or dissatisfied with their level of
+              freedom.</span>
+          </span>
+
+          <!-- Output the value of the slider as it moves -->
+          <i><output id="FreedomChoices" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider -->
+          0 <input name="freedom_webInput" id="Freedom_Input" type="range" min="0" max="{{ freedom_max }}" step="any"
+            value='{{ freedom_webInput }}'
+            oninput="document.getElementById('FreedomChoices').value = parseFloat(this.value).toFixed(3)"> {{
+          freedom_max }}
+
+          <br><br>
+        </div>
+
+
+        <!-- Create a slider for the Generosity factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up for the definition as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the Generosity slider -->
+            <label for="Generosity">Generosity: </label>
+
+            <!-- Add the pop-up definition -->
+            <span class="tooltiptext">Likelihood of a country resident donating to a charity in the past month.</span>
+          </span>
+
+          <!-- Output the value of the slider as it moves -->
+          <i><output id="Generos" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider -->
+          0 <input name="generos_webInput" id="Generosity_Input" type="range" min="0" max="{{ generos_max }}" step="any"
+            value='{{ generos_webInput }}'
+            oninput="document.getElementById('Generos').value = parseFloat(this.value).toFixed(3)"> {{ generos_max }}
+
+          <br><br>
+        </div>
+
+
+        <!-- Create a slider for the Perceptions of corruption factor -->
+
+        <div class="slidecontainer">
+
+          <!-- Introduce use of a pop-up for the definition as per objective 1.3 -->
+          <span class="tooltip">
+
+            <!-- Label the Perceptions of corruption slider -->
+            <label for="Corruption">Perceptions of corruption: </label>
+
+            <!-- Add the pop-up definition -->
+            <span class="tooltiptext">The extent to which it is believed that corruption is widespread throughout the
+              government and the country's businesses.</span>
+          </span>
+
+          <!-- Output the value of the slider as it moves -->
+          <i><output id="Corrup" style="color: purple;"></output></i>
+
+          <br>
+
+          <!-- Display the slider -->
+          0 <input name="corrup_webInput" id="Corruption_Input" type="range" min="0" max="{{ corrup_max }}" step="any"
+            value='{{ corrup_webInput }}'
+            oninput="document.getElementById('Corrup').value = parseFloat(this.value).toFixed(3)"> {{ corrup_max }}
+
+          <br><br>
+        </div>
+
+        <!-- Display button to generate the happiness score, which will trigger the input of the sliders' configuration into app.py's use of the predict_happiness subprogram -->
+        <input type="submit" value="Generate my happiness score!">
+
+        <!-- Input of the sliders' configuration into app.py for the predict_happiness subprogram -->
+        <script>
+          document.getElementById('value').value = parseFloat('{{ gdp_webInput }}').toFixed(3);
+          document.getElementById('SS').value = parseFloat('{{ ss_webInput }}').toFixed(3);
+          document.getElementById('LifeExpec').value = parseFloat('{{ health_webInput }}').toFixed(3);
+          document.getElementById('FreedomChoices').value = parseFloat('{{ freedom_webInput }}').toFixed(3);
+          document.getElementById('Generos').value = parseFloat('{{ generos_webInput }}').toFixed(3);
+          document.getElementById('Corrup').value = parseFloat('{{ corrup_webInput }}').toFixed(3);
+        </script>
+
+
+        <!-- Display the sub-heading to output the user-generated happiness score -->
+        <h3 style="color: purple;">Happiness Score: {{ score_string }}</h3>
+      </font>
+
+      <!-- Display the country with a similar score to the user-generated score as per objec [NUMBER OF OBJEC] -->
+      <p>Country with the most similar score: {{ mincountry1_details[0] }}, Score: {{ mincountry1_details[1] }}</p>
+    </form>
+
+    <!-- Load the Leaflet map -->
+
+    <!-- Load Leaflet's hosted version -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Load the Leaflet map -->
+    <div class="right-panel">
+      <h2>World Map</h2>
+      <div id="map"></div>
+    </div>
+
+    <!-- Display the Leaflet map using MapTiler's topographic map -->
+    <!-- var marker below adds a marker to the map indicating the location of the country with a similar score to user-generated score -->
+    <!-- setTimeout below allows the map to render before it displays and invalidateSize() re-verifies the map size -->
+    <script>
+      var map = L.map('map').setView([0, 0], 1);
+
+      L.tileLayer('https://api.maptiler.com/maps/topo-v4/{z}/{x}/{y}.png?key=Wm4dHXuhcpDO3C3SJmnc', {
+        attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+      }).addTo(map);
+
+
+      var marker = L.marker([{{ mincountry1_lat }}, {{ mincountry1_lon }}]).addTo(map);
+
+      setTimeout(function () {
+        map.invalidateSize();
+      }, 100);
+
+    </script>
+
+
+    <!-- Style the layout of the UI elements -->
+
+    <style>
+      .tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+      }
+
+
+      .tooltiptext {
+        visibility: hidden;
+        background-color: rgb(230, 192, 252);
+        font-size: 15;
+        width: 350px;
+        text-align: center;
+        padding: 5px;
+        border-radius: 7px;
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+
+      .tooltip:hover .tooltiptext {
+        visibility: visible;
+      }
+
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+
+      }
+
+
+      .page {
+        position: relative;
+        z-index: 100vh;
+      }
+
+
+      header {
+        position: relative;
+        z-index: 10;
+      }
+
+
+      .right-panel {
+        position: absolute;
+        top: 100px;
+        right: 0;
+        bottom: 0;
+        width: 50%;
+        height: calc(100vh - 100px);
+        padding: 10px;
+        box-sizing: border-box;
+        overflow: hidden;
+      }
+
+
+      #map {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </div>
+</body>
